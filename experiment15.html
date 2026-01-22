@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 15 - SUM() Aggregate Function</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 15</span>
+            <h1>Numerical Aggregation: The SUM() Function</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To calculate the mathematical total of values in the <code>roll</code> column of the <strong>student</strong> table using the SQL <code>SUM()</code> aggregate function.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the specific application of numeric aggregate functions.</li>
+                <li>Learn how to summarize quantitative data from a dataset.</li>
+                <li>Differentiate between counting occurrences and summing values.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>SUM()</code> function is a mathematical aggregate used to return the total sum of a numeric column. Unlike <code>COUNT()</code>, which looks at the number of rows, <code>SUM()</code> calculates the cumulative value of the data stored within those rows.</p>
+            
+            
+
+            <div class="conclusion-box" style="border-left-color: #2ecc71;">
+                <strong>Requirement:</strong> The <code>SUM()</code> function operates exclusively on numeric data types (INT, FLOAT, DECIMAL). If applied to non-numeric columns, the database engine will return an error.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT SUM(column_name) FROM table_name;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT SUM(roll) FROM student;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🧮</i> Calculation Breakdown</h2>
+            <p>Given the following data in the <strong>student</strong> table:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>roll (Values to Sum)</th><th>code</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>101</td></tr>
+                        <tr><td>2</td><td>101</td></tr>
+                        <tr><td>3</td><td>102</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                <div class="stat-card">
+                    <span class="stat-label">Total SUM(roll)</span>
+                    <span class="stat-number">6</span>
+                    <p style="font-size: 0.75rem; color: #666;">Calculation: 1 + 2 + 3</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">SUM where code='101'</span>
+                    <span class="stat-number">3</span>
+                    <p style="font-size: 0.75rem; color: #666;">Calculation: 1 + 2</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚖️</i> COUNT() vs. SUM()</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>COUNT()</th>
+                            <th>SUM()</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Primary Task</strong></td>
+                            <td>Counts the number of rows</td>
+                            <td>Adds up numeric values</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Types</strong></td>
+                            <td>Any (Numeric, String, Date)</td>
+                            <td>Numeric Only</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NULL Handling</strong></td>
+                            <td>Ignores NULL (except for *)</td>
+                            <td>Always ignores NULL values</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The total sum of roll numbers was accurately calculated as 6. This experiment demonstrates the utility of the <code>SUM()</code> function in generating financial reports, inventory totals, or any analytical summary involving quantitative data.</p>
+        </section>
+    </div>
+
+</body>
+</html>

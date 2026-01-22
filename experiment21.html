@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 21 - IN Operator</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 21</span>
+            <h1>Set Membership: The IN Operator</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To retrieve records from the <strong>student</strong> table using the SQL <code>IN</code> operator to filter data based on a specified list of values.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the logic of set-membership in SQL queries.</li>
+                <li>Learn to simplify complex queries by replacing multiple <code>OR</code> conditions.</li>
+                <li>Observe the impact of <code>NOT IN</code> for exclusion-based filtering.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>IN</code> operator allows you to specify multiple values in a <code>WHERE</code> clause. It acts as a shorthand for multiple <code>OR</code> conditions, checking if a specific column's value exists within a parenthesized set.</p>
+            
+            
+
+            <h3>Advantages</h3>
+            <ul>
+                <li><strong>Conciseness:</strong> Reduces the length of SQL statements significantly.</li>
+                <li><strong>Maintenance:</strong> Adding or removing a value from the list is easier than managing multiple <code>OR</code> blocks.</li>
+                <li><strong>Readability:</strong> The intent of the query (matching against a list) is immediately clear.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT column_name(s) 
+FROM table_name 
+WHERE column_name IN (value1, value2, ...);</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT * FROM student WHERE roll IN (1, 2, 3);</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔍</i> Membership Analysis</h2>
+            <p>Evaluating the <strong>student</strong> table against the set <code>{1, 2, 3}</code>:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>roll</th><th>code</th><th>Set Match</th></tr></thead>
+                    <tbody>
+                        <tr style="background: rgba(46, 204, 113, 0.05);"><td>1</td><td>101</td><td><span class="badge success">MATCH</span></td></tr>
+                        <tr style="background: rgba(46, 204, 113, 0.05);"><td>2</td><td>101</td><td><span class="badge success">MATCH</span></td></tr>
+                        <tr style="background: rgba(46, 204, 113, 0.05);"><td>3</td><td>102</td><td><span class="badge success">MATCH</span></td></tr>
+                        <tr><td>4</td><td>103</td><td><span class="badge" style="background:#eee; color:#999;">NO</span></td></tr>
+                        <tr><td>5</td><td>104</td><td><span class="badge" style="background:#eee; color:#999;">NO</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚖️</i> IN vs. Multiple OR</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="stat-card" style="text-align: left; border-top: 3px solid #e74c3c;">
+                    <span class="badge error">OR Chain</span>
+                    <pre style="font-size: 0.7rem; margin-top: 5px;">roll=1 OR roll=2 OR roll=3</pre>
+                    <p style="font-size: 0.7rem; color: #666;">Becomes unmanageable as the list grows.</p>
+                </div>
+                <div class="stat-card" style="text-align: left; border-top: 3px solid #2ecc71;">
+                    <span class="badge success">IN Operator</span>
+                    <pre style="font-size: 0.7rem; margin-top: 5px;">roll IN (1, 2, 3)</pre>
+                    <p style="font-size: 0.7rem; color: #666;">Clean, scalable, and professional.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>Records for students with roll numbers 1, 2, and 3 were successfully retrieved. This experiment demonstrates that the <code>IN</code> operator is a superior alternative for set-based filtering, significantly enhancing query clarity and maintainability in production environments.</p>
+        </section>
+    </div>
+
+</body>
+</html>

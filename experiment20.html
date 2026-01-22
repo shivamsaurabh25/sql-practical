@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 20 - BETWEEN Operator</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 20</span>
+            <h1>Range Filtering: The BETWEEN Operator</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To retrieve records from the <strong>student</strong> table using the SQL <code>BETWEEN</code> operator to filter values within a specific inclusive range.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the logic of range-based data selection.</li>
+                <li>Learn the inclusive nature of the <code>BETWEEN</code> operator.</li>
+                <li>Compare <code>BETWEEN</code> with standard comparison operators for query optimization.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>BETWEEN</code> operator selects values within a given range. It is a shorthand for a combination of "greater than or equal to" and "less than or equal to" conditions. </p>
+            
+            
+
+            <h3>Key Characteristics</h3>
+            <ul>
+                <li><strong>Inclusivity:</strong> The range always includes the start and end values (e.g., 1 and 10).</li>
+                <li><strong>Versatility:</strong> Can be used with numbers, text strings, and dates.</li>
+                <li><strong>Readability:</strong> Significantly cleaner syntax compared to multiple <code>AND</code> conditions.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT column_name(s) 
+FROM table_name 
+WHERE column_name BETWEEN value1 AND value2;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT * FROM student WHERE roll BETWEEN 1 AND 10;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔍</i> Range Analysis</h2>
+            <p>Initial dataset in the <strong>student</strong> table:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>roll</th><th>code</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr style="background: rgba(46, 204, 113, 0.05);"><td>1</td><td>101</td><td><span class="badge success">IN RANGE</span></td></tr>
+                        <tr style="background: rgba(46, 204, 113, 0.05);"><td>5</td><td>102</td><td><span class="badge success">IN RANGE</span></td></tr>
+                        <tr style="background: rgba(46, 204, 113, 0.05);"><td>10</td><td>103</td><td><span class="badge success">IN RANGE</span></td></tr>
+                        <tr><td>15</td><td>104</td><td><span class="badge error">OUTSIDE</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚖️</i> Syntax Comparison</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="stat-card" style="text-align: left;">
+                    <span class="badge primary">Standard Method</span>
+                    <pre style="font-size: 0.75rem; margin-top: 5px;">roll >= 1 AND roll <= 10</pre>
+                    <p style="font-size: 0.7rem; color: #666;">Functional but verbose.</p>
+                </div>
+                <div class="stat-card" style="text-align: left;">
+                    <span class="badge success">BETWEEN Method</span>
+                    <pre style="font-size: 0.75rem; margin-top: 5px;">roll BETWEEN 1 AND 10</pre>
+                    <p style="font-size: 0.7rem; color: #666;">Clean and professional.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🚫</i> Using NOT BETWEEN</h2>
+            <p>To find values outside the range, use the <code>NOT</code> keyword:</p>
+            <div class="code-container">
+                <pre><code>SELECT * FROM student WHERE roll NOT BETWEEN 1 AND 10;</code></pre>
+            </div>
+            <p class="tip">This would return Roll 15 from our sample data.</p>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>Student records within the roll number range 1-10 were successfully retrieved. This experiment concludes our fundamental query series, demonstrating how the <code>BETWEEN</code> operator provides an efficient and readable way to handle range-based logic in SQL.</p>
+        </section>
+    </div>
+
+</body>
+</html>

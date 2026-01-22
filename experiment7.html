@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 07 - SELECT with WHERE Clause</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 07</span>
+            <h1>Retrieving Records Using WHERE Clause</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To retrieve specific, filtered records from the <strong>student</strong> table using the SQL <code>SELECT</code> statement combined with the <code>WHERE</code> clause.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the logic of conditional data retrieval.</li>
+                <li>Learn how to apply filters to large datasets.</li>
+                <li>Improve query efficiency by fetching only necessary records.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>WHERE</code> clause is the primary tool for <strong>Data Filtering</strong>. Instead of scanning and returning every row, the database engine evaluates a specific condition for each row and only returns those that evaluate to <code>TRUE</code>.</p>
+            
+            
+
+            <div class="conclusion-box" style="border-left-color: #3498db;">
+                <strong>Logic:</strong> The WHERE clause acts as a gatekeeper. It is executed after the <code>FROM</code> clause but before the <code>SELECT</code> clause.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT column1, column2 FROM table_name WHERE condition;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT * FROM student WHERE roll = 1;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚖️</i> Comparison Operators</h2>
+            <p>The <code>WHERE</code> clause utilizes various operators to define conditions:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge primary">=</span></td>
+                            <td>Equal to</td>
+                            <td><code>roll = 1</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge primary">!=</span></td>
+                            <td>Not equal to</td>
+                            <td><code>code != '101'</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge primary">></span></td>
+                            <td>Greater than</td>
+                            <td><code>roll > 5</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge primary"><</span></td>
+                            <td>Less than</td>
+                            <td><code>roll < 10</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge primary">>=</span></td>
+                            <td>Greater than or equal to</td>
+                            <td><code>roll >= 1</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📊</i> Verification & Output</h2>
+            <p>Based on the prerequisite data (Roll 1 and Roll 2), the filtered result is:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>roll (Filtered)</th>
+                            <th>code</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td>101</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>Specific records were successfully retrieved using the <code>WHERE</code> clause. This experiment demonstrates how conditional filtering significantly improves the accuracy of data retrieval, allowing users to extract meaningful insights from specific subsets of data.</p>
+        </section>
+    </div>
+
+</body>
+</html>

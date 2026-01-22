@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 18 - ORDER BY Clause</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 18</span>
+            <h1>Data Organization: The ORDER BY Clause</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To retrieve records from the <strong>student</strong> table and arrange them in descending order based on the <code>roll</code> column using the SQL <code>ORDER BY</code> clause.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the logic of result-set sorting.</li>
+                <li>Learn the difference between explicit <strong>ASC</strong> and <strong>DESC</strong> sorting.</li>
+                <li>Organize data for improved readability and systematic reporting.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>ORDER BY</code> clause is used to sort the result-set in either ascending or descending order. By default, most database engines sort records in ascending order (ASC) if no keyword is specified.</p>
+            
+            
+
+            <h3>Sorting Classifications</h3>
+            <ul>
+                <li><strong>ASC (Ascending):</strong> Aranges data from lowest to highest (1 to 10, A to Z).</li>
+                <li><strong>DESC (Descending):</strong> Arranges data from highest to lowest (10 to 1, Z to A).</li>
+            </ul>
+            <div class="conclusion-box" style="border-left-color: #3498db;">
+                <strong>Key Insight:</strong> Sorting does not change the data stored in the table; it only changes how the data is presented in the specific query output.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT column_name(s) 
+FROM table_name 
+ORDER BY column_name ASC | DESC;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT * FROM student ORDER BY roll DESC;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔄</i> Sorting Transformation</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <span class="badge" style="background: #f1f1f1; color: #666; margin-bottom: 10px; display: inline-block;">State: UNSORTED</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>roll</th><th>code</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td>101</td></tr>
+                                <tr><td>3</td><td>102</td></tr>
+                                <tr><td>2</td><td>101</td></tr>
+                                <tr><td>5</td><td>103</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <span class="badge success" style="margin-bottom: 10px; display: inline-block;">State: DESCENDING (Sorted)</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>roll</th><th>code</th></tr></thead>
+                            <tbody>
+                                <tr style="background: rgba(0, 210, 255, 0.05);"><td><strong>5</strong></td><td>103</td></tr>
+                                <tr><td><strong>3</strong></td><td>102</td></tr>
+                                <tr><td><strong>2</strong></td><td>101</td></tr>
+                                <tr><td><strong>1</strong></td><td>101</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚙️</i> Multi-Column Sorting</h2>
+            <p>You can also sort by multiple columns. For example, sorting by college code first, and then by roll number within that college:</p>
+            <div class="code-container">
+                <pre><code>SELECT * FROM student ORDER BY code ASC, roll DESC;</code></pre>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The student records were successfully retrieved and organized in descending order. This experiment highlights the <code>ORDER BY</code> clause as a fundamental tool for data analysis, enabling users to rank information and view datasets logically.</p>
+        </section>
+    </div>
+
+</body>
+</html>

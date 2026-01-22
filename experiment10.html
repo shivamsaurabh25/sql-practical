@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 10 - DELETE Statement</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 10</span>
+            <h1>Deleting Records Using DELETE Statement</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To safely remove specific records from the <strong>college</strong> table using the SQL <code>DELETE</code> command based on targeted conditions.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Learn the syntax for removing tuples from a relational table.</li>
+                <li>Understand the critical role of the <code>WHERE</code> clause in data removal.</li>
+                <li>Analyze the impact of deletion on <strong>Referential Integrity</strong>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>DELETE</code> statement is used to remove rows that are obsolete or incorrect. Unlike the <code>DROP</code> command (which deletes the entire table), <code>DELETE</code> only removes the data rows, leaving the columns and constraints intact.</p>
+            
+            
+
+            <div class="conclusion-box" style="border-left-color: #e74c3c;">
+                <strong>Critical Note:</strong> If you omit the <code>WHERE</code> clause, SQL will delete <strong>every record</strong> in the table. This action is usually irreversible without a backup.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>DELETE FROM table_name WHERE condition;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>DELETE FROM college WHERE code = '101';</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔄</i> Deletion Impact (Before vs After)</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <span class="badge" style="background: #f1f1f1; color: #666; margin-bottom: 10px; display: inline-block;">State: BEFORE</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>code</th><th>name</th></tr></thead>
+                            <tbody>
+                                <tr><td>101</td><td>Patna College</td></tr>
+                                <tr><td>102</td><td>Takshila</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <span class="badge success" style="margin-bottom: 10px; display: inline-block;">State: AFTER</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>code</th><th>name</th></tr></thead>
+                            <tbody>
+                                <tr><td>102</td><td>Takshila</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <p class="tip">Notice that only the row matching '101' was removed.</p>
+        </section>
+
+        <section>
+            <h2><i class="icon">🛡️</i> Impact on Referential Integrity</h2>
+            <p>If the record '101' is referenced by a student in the <code>student</code> table, the system will protect the data:</p>
+            
+            
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Constraint Action</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Delete referenced record</td>
+                            <td>Foreign Key Check</td>
+                            <td><span class="badge error">❌ ERROR: Cannot delete or update a parent row</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The record for 'Patna College' was successfully removed from the database. This experiment demonstrates that while <code>DELETE</code> is a simple command, its interaction with <strong>Foreign Keys</strong> is vital for maintaining a clean and connected database without "orphan" records.</p>
+        </section>
+    </div>
+
+</body>
+</html>

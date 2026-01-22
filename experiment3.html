@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 03 - INSERT Command</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 03</span>
+            <h1>Insertion of Records Using INSERT Command</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To populate the <strong>college</strong> table with data using the SQL <code>INSERT INTO</code> command while maintaining data integrity.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the process of adding new rows (tuples) to a database.</li>
+                <li>Master the syntax for positional value insertion.</li>
+                <li>Verify how constraints (Primary Key) react to new data entries.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>Once the schema is defined, the <code>INSERT INTO</code> command is used to store actual data. In a relational database, every insertion must adhere to the table's "Contract" (Data Types and Constraints).</p>
+            
+            
+            
+            <p><strong>Rules for successful insertion:</strong></p>
+            <ul>
+                <li><strong>Order:</strong> Values must follow the column order defined during table creation.</li>
+                <li><strong>Data Types:</strong> Strings (CHAR/VARCHAR) must be enclosed in <code>'single quotes'</code>.</li>
+                <li><strong>Integrity:</strong> Values for the Primary Key column must be unique and non-null.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>INSERT INTO table_name VALUES (value1, value2, ...);</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>INSERT INTO college VALUES ('101', 'Nalanda');</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔍</i> Verification</h2>
+            <p>To confirm the data was stored correctly, we query the table using the <code>SELECT</code> statement:</p>
+            <div class="code-container">
+                <pre><code>SELECT * FROM college;</code></pre>
+            </div>
+
+            <h3>Output Result</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>code</th>
+                            <th>name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>Nalanda</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🛡️</i> Constraint Validation</h2>
+            <p>We perform "Negative Testing" to ensure the <strong>Primary Key</strong> is protecting our data integrity:</p>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test Scenario</th>
+                            <th>Input Command</th>
+                            <th>System Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Duplicate PK</strong></td>
+                            <td><code>INSERT INTO college VALUES ('101', 'Duplicate');</code></td>
+                            <td><span class="badge error">❌ Duplicate Entry '101'</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>NULL PK</strong></td>
+                            <td><code>INSERT INTO college VALUES (NULL, 'Test');</code></td>
+                            <td><span class="badge error">❌ Column 'code' cannot be null</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>Records were successfully inserted into the <strong>college</strong> table. This experiment confirms that the <code>INSERT</code> command effectively handles data entry while the <strong>PRIMARY KEY</strong> constraint actively blocks invalid or redundant data, ensuring a reliable database.</p>
+        </section>
+    </div>
+
+</body>
+</html>

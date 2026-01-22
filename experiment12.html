@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 12 - ALTER TABLE MODIFY</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 12</span>
+            <h1>Altering Table: Modifying Existing Columns</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To modify the data type size of the existing <code>name</code> column in the <strong>college</strong> table using the SQL <code>ALTER TABLE ... MODIFY</code> command.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the process of re-defining column properties.</li>
+                <li>Learn how to use the <code>MODIFY</code> clause to increase column capacity.</li>
+                <li>Ensure data persistence during structural reconfiguration.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>Database schema evolution often involves adjusting column capacities. As data requirements expand, a previously defined size (like <code>VARCHAR(20)</code>) may become insufficient. The <code>MODIFY</code> clause allows for dynamic adjustment of storage limits without dropping the table.</p>
+            
+            
+
+            <div class="conclusion-box" style="border-left-color: #f39c12;">
+                <strong>Design Principle:</strong> Increasing a column's size is a "safe" operation that rarely affects data integrity. However, decreasing size should be done with caution to avoid data truncation.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>ALTER TABLE table_name MODIFY column_name new_data_type(size);</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>ALTER TABLE college MODIFY name VARCHAR(30);</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔄</i> Schema Evolution (Before vs After)</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <span class="badge" style="background: #f1f1f1; color: #666; margin-bottom: 10px; display: inline-block;">Field: name (PRE)</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Type</th></tr></thead>
+                            <tbody>
+                                <tr><td><code style="color: #e74c3c;">VARCHAR(20)</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <span class="badge success" style="margin-bottom: 10px; display: inline-block;">Field: name (POST)</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Type</th></tr></thead>
+                            <tbody>
+                                <tr><td><code style="color: #27ae60;">VARCHAR(30)</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔍</i> Final Verification (DESC Output)</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                            <th>Null</th>
+                            <th>Default</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>code</td>
+                            <td>char(4)</td>
+                            <td>NO</td>
+                            <td>NULL</td>
+                        </tr>
+                        <tr style="background: rgba(46, 204, 113, 0.05);">
+                            <td><strong>name</strong></td>
+                            <td><span class="badge primary">varchar(30)</span></td>
+                            <td>YES</td>
+                            <td>NULL</td>
+                        </tr>
+                        <tr>
+                            <td>address</td>
+                            <td>varchar(30)</td>
+                            <td>YES</td>
+                            <td>NULL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The <code>name</code> column was successfully expanded from 20 to 30 characters. This experiment demonstrates the flexibility provided by the <code>ALTER TABLE MODIFY</code> statement in adapting to changing data storage needs while preserving existing records.</p>
+        </section>
+    </div>
+
+</body>
+</html>

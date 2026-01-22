@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 17 - GROUP BY Clause</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 17</span>
+            <h1>Data Categorization: The GROUP BY Clause</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To group records from the <strong>student</strong> table using the SQL <code>GROUP BY</code> clause and apply the <code>COUNT()</code> aggregate function to summarize data category-wise.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the logic of partitioning data into logical groups.</li>
+                <li>Learn how to perform calculations on specific categories (College Codes).</li>
+                <li>Generate summarized reports from raw transactional data.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>GROUP BY</code> clause is used to arrange identical data into groups. This clause is typically used with aggregate functions to provide a summary of each group rather than showing individual rows.</p>
+            
+            
+
+            <h3>Why use GROUP BY?</h3>
+            <ul>
+                <li><strong>Category Analysis:</strong> Compare metrics between different departments or entities.</li>
+                <li><strong>Report Generation:</strong> Create high-level summaries (e.g., total students per college).</li>
+                <li><strong>Efficiency:</strong> Reduce large datasets into meaningful, actionable insights.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT column_name, aggregate_function(column)
+FROM table_name
+GROUP BY column_name;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT code, COUNT(*) 
+FROM student 
+GROUP BY code;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📋</i> Prerequisite Data</h2>
+            <p>Initial state of the <strong>student</strong> table:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>roll</th><th>code</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>101</td></tr>
+                        <tr><td>2</td><td>101</td></tr>
+                        <tr><td>3</td><td>102</td></tr>
+                        <tr><td>4</td><td>102</td></tr>
+                        <tr><td>5</td><td>102</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📊</i> Grouped Result Set</h2>
+            <p>The query compresses the 5 rows above into 2 summarized groups:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>code (Grouped)</th>
+                            <th>COUNT(*) (Aggregated)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>101</strong></td>
+                            <td><span class="badge primary">2</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>102</strong></td>
+                            <td><span class="badge primary">3</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚠️</i> Critical Rules for GROUP BY</h2>
+            <div class="conclusion-box" style="border-left-color: #e67e22;">
+                <ul>
+                    <li>Every column in the <code>SELECT</code> list that is <strong>not</strong> part of an aggregate function <strong>must</strong> be included in the <code>GROUP BY</code> clause.</li>
+                    <li>The <code>GROUP BY</code> clause must be placed after the <code>FROM</code> and <code>WHERE</code> clauses, but before <code>ORDER BY</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>Records were successfully categorized and counted based on college codes. This experiment demonstrates that the <code>GROUP BY</code> clause is an indispensable tool for transforming raw database records into summarized, structured reports.</p>
+        </section>
+    </div>
+
+</body>
+</html>

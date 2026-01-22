@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 08 - Logical Operators</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 08</span>
+            <h1>Retrieving Records Using AND / OR Operators</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To retrieve records from the <strong>student</strong> table by combining multiple conditions using the SQL logical operators <strong>AND</strong> and <strong>OR</strong>.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Master the use of compound conditions in a <code>WHERE</code> clause.</li>
+                <li>Differentiate between the inclusive nature of <strong>OR</strong> and the exclusive nature of <strong>AND</strong>.</li>
+                <li>Filter datasets with high precision based on multiple attributes.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>Logical operators allow SQL to evaluate complex criteria. They behave similarly to logical gates in electronics, determining which rows pass through the filter based on the truth value of multiple conditions.</p>
+            
+            
+
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                <div class="stat-card" style="border-top: 4px solid #e74c3c; text-align: left;">
+                    <span class="badge error">AND Operator</span>
+                    <p style="font-size: 0.85rem; margin-top: 5px;">Strict filtering. <strong>All</strong> conditions must be TRUE for a row to be included.</p>
+                </div>
+                <div class="stat-card" style="border-top: 4px solid #2ecc71; text-align: left;">
+                    <span class="badge success">OR Operator</span>
+                    <p style="font-size: 0.85rem; margin-top: 5px;">Broad filtering. <strong>At least one</strong> condition must be TRUE for a row to be included.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Prerequisites</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT * FROM table_name WHERE cond1 [AND|OR] cond2;</code></pre>
+            </div>
+            <p><strong>Initial Dataset:</strong></p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>roll</th><th>code</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>101</td></tr>
+                        <tr><td>2</td><td>101</td></tr>
+                        <tr><td>3</td><td>102</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">💻</i> Implementation: AND Operator</h2>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT * FROM student WHERE roll = 1 AND code = '101';</code></pre>
+            </div>
+            <h3>Result Set (AND)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>roll</th><th>code</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>101</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tip">Notice only 1 record returned because both the roll and code matched strictly.</p>
+        </section>
+
+        <section>
+            <h2><i class="icon">💻</i> Implementation: OR Operator</h2>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT * FROM student WHERE roll = 1 OR code = '102';</code></pre>
+            </div>
+            <h3>Result Set (OR)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>roll</th><th>code</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>101</td></tr>
+                        <tr><td>3</td><td>102</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tip">Two records returned because either the roll was 1 OR the code was 102.</p>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚖️</i> Comparative Summary</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>AND Operator</th>
+                            <th>OR Operator</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Condition Match</strong></td>
+                            <td>All must match</td>
+                            <td>Any one can match</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Precision</strong></td>
+                            <td>Highly Restrictive</td>
+                            <td>Broad / Flexible</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volume</strong></td>
+                            <td>Returns fewer records</td>
+                            <td>Returns more records</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The use of <strong>AND</strong> and <strong>OR</strong> operators allows for surgical precision in data retrieval. This experiment successfully demonstrates how logical operators provide the flexibility needed to handle complex data queries in modern database management systems.</p>
+        </section>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 06 - Foreign Key Insertion</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 06</span>
+            <h1>Data Insertion with FOREIGN KEY Constraints</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To insert records into the <strong>student</strong> table while maintaining the <strong>FOREIGN KEY</strong> relationship with the <strong>college</strong> table.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the practical workflow of inserting data into related tables.</li>
+                <li>Observe how the database engine validates references in real-time.</li>
+                <li>Learn the sequence of operations (Parent first, then Child).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>Referential Integrity ensures that the relationship between tables remains consistent. When you insert a value into a Foreign Key column, the database performs a <strong>Lookup Operation</strong> in the Parent table.</p>
+            
+            
+
+            <div class="conclusion-box" style="border-left-color: #27ae60;">
+                <strong>Validation Rule:</strong> A record can only be added to the Child table (<code>student</code>) if the Foreign Key value already exists as a Primary Key in the Parent table (<code>college</code>).
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚙️</i> Prerequisite Setup</h2>
+            <p>The following schema must be active before insertion:</p>
+            <div class="code-container">
+                <div class="code-header">Table Definitions</div>
+                <pre><code>-- Parent Table
+CREATE TABLE college (
+    code CHAR(4) PRIMARY KEY,
+    name VARCHAR(20)
+);
+
+-- Child Table
+CREATE TABLE student (
+    roll INT PRIMARY KEY,
+    code CHAR(4),
+    FOREIGN KEY (code) REFERENCES college(code)
+);</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">💻</i> SQL Command Implementation</h2>
+            <h3>Step 1: Populate Parent Table</h3>
+            <div class="code-container">
+                <pre><code>INSERT INTO college VALUES ('101', 'Nalanda');</code></pre>
+            </div>
+
+            <h3>Step 2: Insert into Child Table</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>INSERT INTO student VALUES (1, '101');</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📊</i> Verification & Output</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>roll (PK)</th>
+                            <th>code (FK)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><span class="badge success">101</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🛡️</i> Integrity Testing (Violation Test)</h2>
+            <p>Attempting to insert a record referencing a non-existent college:</p>
+            <div class="code-container">
+                <pre><code>INSERT INTO student VALUES (2, '999');</code></pre>
+            </div>
+            
+            <div class="table-wrapper" style="margin-top: 15px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Value</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Reference Check</td>
+                            <td>'999'</td>
+                            <td><span class="badge error">❌ FAILED (Parent Key Not Found)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>Data was successfully inserted into the <strong>student</strong> table using a valid foreign key reference. This experiment confirms that <strong>FOREIGN KEY</strong> constraints act as a powerful filter, preventing "Orphan Data" and ensuring that every child record correctly points to a valid parent record.</p>
+        </section>
+    </div>
+
+</body>
+</html>

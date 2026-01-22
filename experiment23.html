@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 23 - SQL INDEX</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 23</span>
+            <h1>Performance Tuning: Creating an INDEX</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To create an <strong>INDEX</strong> named <code>idx_roll</code> on the <code>roll</code> column of the <strong>student</strong> table to optimize and improve query performance.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the internal mechanism of database indexing.</li>
+                <li>Implement indexing to reduce query latency on large datasets.</li>
+                <li>Analyze the performance trade-offs between read and write operations.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>An <strong>INDEX</strong> is a specialized data structure (usually a B-Tree) that the database engine uses to find specific rows much faster than it could by scanning every row in a table. Think of it as the index at the back of a textbook; instead of reading the whole book to find a topic, you jump straight to the page number.</p>
+            
+            
+
+            <h3>Performance Impact</h3>
+            <ul>
+                <li><strong>Read Speed:</strong> Dramatically increased for <code>SELECT</code> queries with <code>WHERE</code> clauses.</li>
+                <li><strong>Write Speed:</strong> Slightly decreased for <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> because the index must also be updated.</li>
+                <li><strong>Storage:</strong> Requires additional disk space to store the index tree.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>CREATE INDEX index_name ON table_name(column_name);</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>CREATE INDEX idx_roll ON student(roll);</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔍</i> Verification & Metadata</h2>
+            <p>To verify the index has been successfully attached to the table structure:</p>
+            <div class="code-container">
+                <pre><code>SHOW INDEX FROM student;</code></pre>
+            </div>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Key_name</th>
+                            <th>Column_name</th>
+                            <th>Index_type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>student</td>
+                            <td>PRIMARY</td>
+                            <td>roll</td>
+                            <td>BTREE</td>
+                        </tr>
+                        <tr style="background: rgba(0, 210, 255, 0.05);">
+                            <td>student</td>
+                            <td><strong>idx_roll</strong></td>
+                            <td>roll</td>
+                            <td><span class="badge success">BTREE</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚖️</i> The Indexing Trade-off</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Impact</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Data Retrieval (SELECT)</strong></td>
+                            <td>Fast Lookup</td>
+                            <td><span class="badge success">Improved</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Insertion (INSERT)</strong></td>
+                            <td>Index Rebuilding</td>
+                            <td><span class="badge error">Slightly Slower</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Disk Consumption</strong></td>
+                            <td>Extra Metadata</td>
+                            <td><span class="badge primary">Increased</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🗑️</i> Removing an INDEX</h2>
+            <p>If the table structure changes or the index is no longer needed, it can be removed to reclaim space:</p>
+            <div class="code-container">
+                <pre><code>DROP INDEX idx_roll ON student;</code></pre>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The index <code>idx_roll</code> was successfully implemented. This experiment demonstrates that indexing is a vital technique for database administrators to ensure applications remain fast and responsive even as the volume of stored data grows.</p>
+        </section>
+    </div>
+
+</body>
+</html>

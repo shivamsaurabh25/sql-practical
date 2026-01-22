@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 04 - SELECT Statement</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 04</span>
+            <h1>Viewing All Records Using SELECT Statement</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To display all records and columns present in the <strong>college</strong> table using the SQL <code>SELECT</code> command.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Master the fundamentals of data retrieval (DQL).</li>
+                <li>Learn the application of the <code>*</code> (Asterisk) wildcard.</li>
+                <li>Verify data consistency and storage accuracy.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>Retrieval is the most frequent operation in a DBMS. The <code>SELECT</code> statement allows users to pull specific or complete datasets from a table.</p>
+            
+            
+            
+            <h3>The Power of the Asterisk (*)</h3>
+            <p>In SQL, the asterisk acts as a <strong>wildcard</strong>. Instead of typing out every column name individually (e.g., <code>code, name</code>), the <code>*</code> tells the database engine to fetch all columns defined in the schema.</p>
+            
+            <div class="conclusion-box" style="border-left-color: #9b59b6;">
+                <strong>Key Capability:</strong> The SELECT statement forms the basis for more advanced operations like filtering (WHERE), sorting (ORDER BY), and joining multiple tables.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT * FROM table_name;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT * FROM college;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚡</i> Prerequisite Data</h2>
+            <p>Ensure the following records have been initialized:</p>
+            <div class="code-container">
+                <pre><code>INSERT INTO college VALUES ('101', 'Nalanda');
+INSERT INTO college VALUES ('102', 'Takshila');</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📊</i> Output Result</h2>
+            <p>The database returns the following result set:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>code</th>
+                            <th>name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>Nalanda</td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Takshila</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">👁️</i> Observations</h2>
+            <ul>
+                <li>The output is generated in a <strong>tabular format</strong> representing the database view.</li>
+                <li>All columns (code, name) and all rows are successfully retrieved.</li>
+            </ul>
+
+            <h3>Advantages</h3>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px;">
+                <div class="stat-card" style="padding: 10px; text-align: left;">
+                    <span class="badge success">Filtering</span>
+                    <p style="font-size: 0.8rem; margin-top: 5px;">Supports WHERE clause for specific data.</p>
+                </div>
+                <div class="stat-card" style="padding: 10px; text-align: left;">
+                    <span class="badge primary">Operations</span>
+                    <p style="font-size: 0.8rem; margin-top: 5px;">Can calculate aggregates like COUNT and SUM.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The <code>SELECT * FROM college;</code> command successfully retrieved the complete dataset. This experiment demonstrates the simplicity and power of the SELECT statement in providing a clear view of stored information within a relational database.</p>
+        </section>
+    </div>
+
+</body>
+</html>

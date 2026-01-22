@@ -1,0 +1,104 @@
+/* experiment-style.css - NEXUS DARK THEME */
+:root {
+    --accent: #00d2ff;
+    --bg: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.8);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --code-bg: #000000;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+/* Add this inside the <style> tag of your experiment files or experiment-style.css */
+html, body {
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Hide scrollbar for IE, Edge and Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    
+    /* Optional: ensure scrolling still works smoothly */
+    overflow-y: scroll; 
+}
+
+body {
+    background-color: var(--bg);
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text-main);
+    padding: 20px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 850px;
+    margin: auto;
+    border: 1px solid var(--border);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.exp-number{
+    color: #2ecc71;
+}
+
+h1 { font-size: 2.2rem; color: #ffffff; margin-bottom: 10px; }
+h2 { font-size: 1.4rem; color: var(--accent); margin-top: 30px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+h3 { font-size: 1.1rem; color: #ffffff; }
+
+/* Code Blocks */
+.code-container {
+    background: var(--code-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin: 20px 0;
+}
+.code-header {
+    background: #1e293b;
+    color: var(--accent);
+    padding: 8px 16px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+pre { padding: 20px; margin: 0; color: #00ffcc; font-family: 'Consolas', monospace; overflow-x: auto; }
+
+/* Tables */
+.table-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; background: transparent; }
+th { background: rgba(255, 255, 255, 0.05); padding: 15px; text-align: left; font-size: 0.85rem; color: var(--accent); border-bottom: 1px solid var(--border); }
+td { padding: 15px; border-bottom: 1px solid var(--border); font-size: 0.95rem; color: #e2e8f0; }
+
+/* Badges */
+.badge { padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; }
+.badge.primary { background: rgba(0, 210, 255, 0.2); color: #00d2ff; }
+.badge.success { background: rgba(39, 174, 96, 0.2); color: #2ecc71; }
+.badge.error { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+
+.conclusion-box {
+    margin-top: 40px;
+    padding: 25px;
+    background: rgba(0, 210, 255, 0.05);
+    border-radius: 16px;
+    border-left: 4px solid var(--accent);
+}
+
+code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent);
+    font-family: monospace;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

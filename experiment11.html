@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 11 - ALTER TABLE Statement</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 11</span>
+            <h1>Altering Table Structure: Adding New Columns</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To modify the existing <strong>college</strong> table structure by adding a new column <code>address</code> using the SQL <code>ALTER TABLE</code> command.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the Data Definition Language (DDL) for structural changes.</li>
+                <li>Learn how to expand database schema without losing existing data.</li>
+                <li>Verify structural updates using metadata retrieval commands.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>Database design is iterative. As requirements grow, the <code>ALTER TABLE</code> statement allows developers to evolve the schema. It provides the flexibility to add, modify, or drop columns in a live database environment.</p>
+            
+            
+
+            <div class="conclusion-box" style="border-left-color: #9b59b6;">
+                <strong>Structural Rule:</strong> When a new column is added to a table with existing records, the database engine automatically populates the new column with <code>NULL</code> values for all previous entries.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>ALTER TABLE table_name ADD column_name data_type;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>ALTER TABLE college ADD address VARCHAR(30);</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔍</i> Schema Verification (DESC Output)</h2>
+            <p>After alteration, the <code>DESC college;</code> command confirms the new structure:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                            <th>Null</th>
+                            <th>Key</th>
+                            <th>Default</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>code</td>
+                            <td>char(4)</td>
+                            <td>NO</td>
+                            <td>PRI</td>
+                            <td>NULL</td>
+                        </tr>
+                        <tr>
+                            <td>name</td>
+                            <td>varchar(20)</td>
+                            <td>YES</td>
+                            <td></td>
+                            <td>NULL</td>
+                        </tr>
+                        <tr style="background: rgba(0, 210, 255, 0.05);">
+                            <td><strong>address</strong></td>
+                            <td>varchar(30)</td>
+                            <td>YES</td>
+                            <td><span class="badge primary">NEW</span></td>
+                            <td>NULL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📊</i> Data View Post-Alteration</h2>
+            <p>Observe how existing records are handled:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>code</th>
+                            <th>name</th>
+                            <th>address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>Patna College</td>
+                            <td><span class="badge" style="background: #f1f1f1; color: #999;">NULL</span></td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Takshila</td>
+                            <td><span class="badge" style="background: #f1f1f1; color: #999;">NULL</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The column <code>address</code> was successfully integrated into the <strong>college</strong> table. This experiment demonstrates the power of the <code>ALTER TABLE</code> command in facilitating schema evolution while maintaining 100% data safety for existing records.</p>
+        </section>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 02 - DESC Command</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 02</span>
+            <h1>Describing Table Structure Using DESC Command</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To describe the structure of the table <strong>college</strong> using the SQL <code>DESC</code> command to verify its schema and constraints.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the internal metadata of an existing table.</li>
+                <li>Learn the syntax and application of the <code>DESC</code> command.</li>
+                <li>Verify that data types and <strong>PRIMARY KEY</strong> constraints are correctly implemented.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>DESC</code> (Describe) command is a Data Definition Language (DDL) utility used to display the metadata of a table. It is essential for checking the blueprint of the database without modifying any actual data.</p>
+            
+            
+            
+            <p>Key information provided by this command includes:</p>
+            <ul>
+                <li><strong>Column Names:</strong> The attributes defined in the table.</li>
+                <li><strong>Data Types:</strong> The storage format (e.g., CHAR, VARCHAR).</li>
+                <li><strong>Nullability:</strong> Whether a column can accept NULL values.</li>
+                <li><strong>Key Information:</strong> Identifies Primary or Foreign keys.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">SQL Syntax</div>
+                <pre><code>DESC table_name;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>DESC college;</code></pre>
+            </div>
+            
+            <div class="conclusion-box" style="border-left-color: #f39c12;">
+                <strong>Prerequisite:</strong> The table <code>college</code> must already exist in the database. 
+                If not created, run the <code>CREATE TABLE</code> command from Experiment 01 first.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📊</i> Expected Output</h2>
+            <p>Executing the command generates the following metadata table:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                            <th>Null</th>
+                            <th>Key</th>
+                            <th>Default</th>
+                            <th>Extra</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>code</strong></td>
+                            <td>char(4)</td>
+                            <td><span class="badge error">NO</span></td>
+                            <td><span class="badge primary">PRI</span></td>
+                            <td>NULL</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><strong>name</strong></td>
+                            <td>varchar(20)</td>
+                            <td><span class="badge success">YES</span></td>
+                            <td></td>
+                            <td>NULL</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">👁️</i> Observations</h2>
+            <ul>
+                <li>The <strong>code</strong> column is successfully marked as the Primary Key (indicated by <code>PRI</code>).</li>
+                <li>The <strong>code</strong> column does not allow <code>NULL</code> values, enforcing data integrity.</li>
+                <li>The <strong>name</strong> column is configured correctly with <code>VARCHAR(20)</code>.</li>
+            </ul>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The structure of the <strong>college</strong> table was successfully retrieved. The <code>DESC</code> command proved to be an essential tool for schema verification, ensuring that the table matches the intended design and all constraints are properly active.</p>
+        </section>
+    </div>
+
+</body>
+</html>

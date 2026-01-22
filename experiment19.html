@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 19 - LIKE Operator</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 19</span>
+            <h1>Pattern Matching: The LIKE Operator</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To retrieve specific records from the <strong>college</strong> table by identifying string patterns using the SQL <code>LIKE</code> operator and wildcard characters.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the concept of "fuzzy" searching versus exact matching.</li>
+                <li>Master the use of <code>%</code> and <code>_</code> wildcards.</li>
+                <li>Filter text data based on prefixes, suffixes, or internal substrings.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>LIKE</code> operator is a logical operator used in a <code>WHERE</code> clause to search for a specified pattern in a column. This is essential when the exact value is unknown or when searching for groups of similar text values.</p>
+            
+            
+
+            <h3>Wildcard Cheat Sheet</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Wildcard</th>
+                            <th>Description</th>
+                            <th>Logic</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge primary">%</span></td>
+                            <td>Percent Sign</td>
+                            <td>Matches <strong>zero, one, or multiple</strong> characters.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge success">_</span></td>
+                            <td>Underscore</td>
+                            <td>Matches <strong>exactly one</strong> single character.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT * FROM table_name WHERE column_name LIKE 'pattern';</code></pre>
+            </div>
+
+            <h3>SQL Command: Names starting with 'N'</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT * FROM college WHERE name LIKE 'N%';</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔍</i> Pattern Matching Analysis</h2>
+            <p>Initial data in the <strong>college</strong> table:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>code</th><th>name</th></tr></thead>
+                    <tbody>
+                        <tr style="background: rgba(46, 204, 113, 0.05);"><td>101</td><td><strong>N</strong>alanda</td></tr>
+                        <tr><td>102</td><td>Patna College</td></tr>
+                        <tr style="background: rgba(46, 204, 113, 0.05);"><td>103</td><td><strong>N</strong>ational Institute</td></tr>
+                        <tr><td>104</td><td>Magadh College</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚙️</i> Advanced Pattern Examples</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="stat-card" style="text-align: left;">
+                    <span class="badge primary">Suffix Match</span>
+                    <pre style="font-size: 0.75rem; margin-top: 5px;">LIKE '%e'</pre>
+                    <p style="font-size: 0.7rem; color: #666;">Names ending with 'e'.</p>
+                </div>
+                <div class="stat-card" style="text-align: left;">
+                    <span class="badge success">Substring Match</span>
+                    <pre style="font-size: 0.75rem; margin-top: 5px;">LIKE '%College%'</pre>
+                    <p style="font-size: 0.7rem; color: #666;">Names containing 'College'.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>Records matching the 'N%' pattern were successfully retrieved. This experiment highlights the versatility of the <code>LIKE</code> operator in performing complex text-based searches, making it a critical tool for search functionalities and report filtering in database systems.</p>
+        </section>
+    </div>
+
+</body>
+</html>

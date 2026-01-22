@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 09 - UPDATE Statement</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 09</span>
+            <h1>Updating Records Using UPDATE Statement</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To modify and update existing records in the <strong>college</strong> table using the SQL <code>UPDATE</code> command based on specific conditions.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the mechanics of modifying stored information.</li>
+                <li>Master the <code>SET</code> and <code>WHERE</code> clauses.</li>
+                <li>Learn the risks of mass updates and the importance of record targeting.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>UPDATE</code> statement is a powerful Data Manipulation Language (DML) command. Unlike <code>INSERT</code>, which adds new rows, <code>UPDATE</code> changes values within existing rows while keeping the table structure intact.</p>
+            
+            
+
+            <div class="conclusion-box" style="border-left-color: #e67e22;">
+                <strong>Safety Warning:</strong> Always use a <code>WHERE</code> clause. Without it, the database will apply the changes to <strong>every single row</strong> in the table.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>UPDATE table_name 
+SET column1 = new_value1 
+WHERE condition;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>UPDATE college 
+SET name = 'Patna College' 
+WHERE code = '101';</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔄</i> Data Transformation (Before vs After)</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <span class="badge" style="background: #f1f1f1; color: #666; margin-bottom: 10px; display: inline-block;">State: BEFORE</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>code</th><th>name</th></tr></thead>
+                            <tbody>
+                                <tr><td>101</td><td><span style="color: #888;">Nalanda</span></td></tr>
+                                <tr><td>102</td><td>Takshila</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <span class="badge success" style="margin-bottom: 10px; display: inline-block;">State: AFTER</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>code</th><th>name</th></tr></thead>
+                            <tbody>
+                                <tr><td>101</td><td><strong>Patna College</strong></td></tr>
+                                <tr><td>102</td><td>Takshila</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚠️</i> Critical Risk Assessment</h2>
+            <p>What happens if the <code>WHERE</code> clause is omitted?</p>
+            <div class="code-container" style="border: 1px solid #e74c3c;">
+                <pre><code>UPDATE college SET name = 'Test College';</code></pre>
+            </div>
+            
+            <div class="table-wrapper" style="margin-top: 15px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Resulting Data</th>
+                            <th>Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Unrestricted Update</td>
+                            <td>All rows become 'Test College'</td>
+                            <td><span class="badge error">CRITICAL: Data Loss</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The record with code '101' was successfully updated to 'Patna College'. This experiment proves that the <code>UPDATE</code> statement, when combined with a precise <code>WHERE</code> clause, allows for surgical modification of data, ensuring accuracy and system integrity.</p>
+        </section>
+    </div>
+
+</body>
+</html>

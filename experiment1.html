@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 01 - Primary Key</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 01</span>
+            <h1>Creation of a Table with PRIMARY KEY Constraint</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To create a table named <strong>college</strong> using SQL and apply a <strong>PRIMARY KEY</strong> constraint to uniquely identify each record in the table.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the concept of tables in a relational database.</li>
+                <li>Learn the <code>CREATE TABLE</code> statement.</li>
+                <li>Ensure data integrity by preventing duplicate and NULL values.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>In a relational database, data is stored in tables consisting of Rows (Tuples) and Columns (Attributes). A <strong>PRIMARY KEY</strong> is a constraint that:</p>
+            
+            <ul>
+                <li>Uniquely identifies each record.</li>
+                <li>Does not allow duplicate values.</li>
+                <li>Does not allow NULL values.</li>
+            </ul>
+            <div class="conclusion-box" style="border-left-color: #3498db; ">
+                <strong>Note:</strong> Each table can have only one primary key, ensuring entity integrity and faster data retrieval.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📋</i> Table Description</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Column Name</th>
+                            <th>Data Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>code</strong></td>
+                            <td>CHAR(4)</td>
+                            <td>Unique code for each college (Primary Key)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>name</strong></td>
+                            <td>VARCHAR(20)</td>
+                            <td>Name of the college</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">💻</i> SQL Command</h2>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>CREATE TABLE college (
+    code CHAR(4) PRIMARY KEY,
+    name VARCHAR(20)
+);</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🛠️</i> Testing Integrity Constraints</h2>
+            <p>To verify the Primary Key, we execute the following tests:</p>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test Type</th>
+                            <th>SQL Command</th>
+                            <th>Expected Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Duplicate Test</td>
+                            <td><code>INSERT INTO college VALUES ('C001', 'Duplicate');</code></td>
+                            <td><span class="badge error">❌ ERROR: Duplicate Entry</span></td>
+                        </tr>
+                        <tr>
+                            <td>NULL Test</td>
+                            <td><code>INSERT INTO college VALUES (NULL, 'Null College');</code></td>
+                            <td><span class="badge error">❌ ERROR: Column cannot be NULL</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📊</i> Final Output</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>code</th>
+                            <th>name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>C001</td>
+                            <td>ABC College</td>
+                        </tr>
+                        <tr>
+                            <td>C002</td>
+                            <td>XYZ Institute</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Conclusion</h2>
+            <p>Thus, the table <strong>college</strong> was successfully created. This experiment demonstrates how Primary Keys play a crucial role in maintaining data accuracy and identifying records uniquely in a relational database.</p>
+        </section>
+    </div>
+
+</body>
+</html>

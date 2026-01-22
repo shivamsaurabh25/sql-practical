@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 14 - COUNT() Aggregate Function</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 14</span>
+            <h1>Data Summarization: The COUNT() Function</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To determine the total number of records in the <strong>student</strong> table using the SQL <code>COUNT()</code> aggregate function.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the concept of <strong>Aggregate Functions</strong> in relational databases.</li>
+                <li>Learn the difference between <code>COUNT(*)</code> and <code>COUNT(column)</code>.</li>
+                <li>Extract summary statistics from a dataset without retrieving individual rows.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>Aggregate functions perform a calculation on a set of values and return a single, summarized result. They are essential for reporting and high-level data analysis.</p>
+            
+            
+
+            <h3>Common Aggregate Functions</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Function</th>
+                            <th>Operation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge primary">COUNT()</span></td>
+                            <td>Returns the number of rows</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge success">SUM()</span></td>
+                            <td>Calculates the total of a numeric column</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="background: #e8f4fd; color: #2980b9;">AVG()</span></td>
+                            <td>Calculates the numerical average</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>SELECT COUNT(*) FROM table_name;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>SELECT COUNT(*) FROM student;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📋</i> Prerequisite Data</h2>
+            <p>The <strong>student</strong> table contains the following tuples:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>roll</th><th>code</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>101</td></tr>
+                        <tr><td>2</td><td>101</td></tr>
+                        <tr><td>3</td><td>102</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📊</i> Query Results</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="stat-card">
+                    <span class="stat-label">Total Count (*)</span>
+                    <span class="stat-number">3</span>
+                    <p style="font-size: 0.75rem; color: #666;">Includes all records regardless of data.</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Count where code = '101'</span>
+                    <span class="stat-number">2</span>
+                    <p style="font-size: 0.75rem; color: #666;">Calculated using the WHERE clause.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚙️</i> Variants of COUNT</h2>
+            <ul>
+                <li><strong>COUNT(*)</strong>: Counts every row in the table, including those with NULL values.</li>
+                <li><strong>COUNT(column_name)</strong>: Counts only rows where the specified column is <strong>NOT NULL</strong>.</li>
+            </ul>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The total record count was successfully retrieved. This experiment highlights how the <code>COUNT()</code> function serves as a powerful utility for data auditing and reporting, allowing for quick assessment of table volume and conditional row density.</p>
+        </section>
+    </div>
+
+</body>
+</html>

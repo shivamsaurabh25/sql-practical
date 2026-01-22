@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 24 - DROP VIEW Command</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 24</span>
+            <h1>Object Maintenance: Dropping a VIEW</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To permanently remove the virtual table named <code>stud_view</code> from the database using the SQL <code>DROP VIEW</code> command.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the lifecycle of database objects.</li>
+                <li>Learn the syntax for cleaning up redundant virtual layers.</li>
+                <li>Distinguish between structural removal (DDL) and data deletion (DML).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>While views are useful for abstraction, they must be managed carefully. When a view becomes obsolete due to schema changes or security policy updates, it should be removed. Unlike dropping a table, dropping a view only deletes the <strong>stored query definition</strong>.</p>
+
+            
+
+            <div class="conclusion-box" style="border-left-color: #3498db;">
+                <strong>Key Integrity Rule:</strong> Dropping a view is a "Safe Operation" for data. Because a view does not store physical data, the records in the underlying <strong>base table</strong> (e.g., the <code>student</code> table) remain completely untouched and safe.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>DROP VIEW view_name;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>DROP VIEW stud_view;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔄</i> Execution Lifecycle</h2>
+            <p>Observe the transition from a valid object to a non-existent one:</p>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Command</th>
+                            <th>System Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Pre-Drop</strong></td>
+                            <td><code>SELECT * FROM stud_view;</code></td>
+                            <td><span class="badge success">Displaying Data...</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td><code>DROP VIEW stud_view;</code></td>
+                            <td><span class="badge primary">Query OK, 0 rows affected</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Post-Drop</strong></td>
+                            <td><code>SELECT * FROM stud_view;</code></td>
+                            <td><span class="badge error">❌ Error: View does not exist</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚖️</i> DROP VIEW vs. DELETE</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>DROP VIEW</th>
+                            <th>DELETE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Target</strong></td>
+                            <td>Virtual Structure</td>
+                            <td>Physical Row Data</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Impact</strong></td>
+                            <td>Base table is unaffected</td>
+                            <td>Data is lost from table</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Category</strong></td>
+                            <td>DDL (Data Definition)</td>
+                            <td>DML (Data Manipulation)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The <code>stud_view</code> was successfully removed from the database schema. This experiment confirms that <code>DROP VIEW</code> is an essential DDL command for maintaining a clean and optimized database environment without risking the actual data stored in physical tables.</p>
+        </section>
+    </div>
+
+</body>
+</html>

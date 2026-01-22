@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Nexus | Lab Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Search Bar Styling */
+        .search-container {
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+        #expSearch {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+        #expSearch:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+        /* Fade animation for search results */
+        #expList li {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="sqlCanvas"></canvas>
+    <nav class="sidebar">
+        <div style="flex-shrink: 0;">
+            <a href="home.html" target="lab-viewport" 
+               style="display: block; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--primary); color: #fff; padding: 12px; border-radius: 12px; text-decoration: none; text-align: center; margin-bottom: 20px;">
+                🏠 &nbsp; Dashboard Overview
+            </a>
+        </div>
+
+        <h2>System Protocol</h2>
+
+        <div class="search-container">
+            <input type="text" id="expSearch" placeholder="🔍 Search commands (e.g. JOIN, UPDATE)...">
+        </div>
+
+        <ul id="expList">
+            <li><a href="experiment1.html" target="lab-viewport"><span>01</span> &nbsp; Primary Key</a></li>
+            <li><a href="experiment2.html" target="lab-viewport"><span>02</span> &nbsp; DESC Command</a></li>
+            <li><a href="experiment3.html" target="lab-viewport"><span>03</span> &nbsp; Data Insertion</a></li>
+            <li><a href="experiment4.html" target="lab-viewport"><span>04</span> &nbsp; View Records</a></li>
+            <li><a href="experiment5.html" target="lab-viewport"><span>05</span> &nbsp; Foreign Key</a></li>
+            <li><a href="experiment6.html" target="lab-viewport"><span>06</span> &nbsp; FK Insertion</a></li>
+            <li><a href="experiment7.html" target="lab-viewport"><span>07</span> &nbsp; Filter (WHERE)</a></li>
+            <li><a href="experiment8.html" target="lab-viewport"><span>08</span> &nbsp; Logical (AND/OR)</a></li>
+            <li><a href="experiment9.html" target="lab-viewport"><span>09</span> &nbsp; Update Data</a></li>
+            <li><a href="experiment10.html" target="lab-viewport"><span>10</span> &nbsp; Delete Records</a></li>
+            <li><a href="experiment11.html" target="lab-viewport"><span>11</span> &nbsp; Alter Table (ADD)</a></li>
+            <li><a href="experiment12.html" target="lab-viewport"><span>12</span> &nbsp; Alter Table (MODIFY)</a></li>
+            <li><a href="experiment13.html" target="lab-viewport"><span>13</span> &nbsp; Alter Table (DROP)</a></li>
+            <li><a href="experiment14.html" target="lab-viewport"><span>14</span> &nbsp; Aggregate (COUNT)</a></li>
+            <li><a href="experiment15.html" target="lab-viewport"><span>15</span> &nbsp; Aggregate (SUM)</a></li>
+            <li><a href="experiment16.html" target="lab-viewport"><span>16</span> &nbsp; Aggregate (AVG)</a></li>
+            <li><a href="experiment17.html" target="lab-viewport"><span>17</span> &nbsp; Grouping (GROUP BY)</a></li>
+            <li><a href="experiment18.html" target="lab-viewport"><span>18</span> &nbsp; Sorting (ORDER BY)</a></li>
+            <li><a href="experiment19.html" target="lab-viewport"><span>19</span> &nbsp; Pattern (LIKE)</a></li>
+            <li><a href="experiment20.html" target="lab-viewport"><span>20</span> &nbsp; Range (BETWEEN)</a></li>
+            <li><a href="experiment21.html" target="lab-viewport"><span>21</span> &nbsp; Set Match (IN)</a></li>
+            <li><a href="experiment22.html" target="lab-viewport"><span>22</span> &nbsp; SQL View</a></li>
+            <li><a href="experiment23.html" target="lab-viewport"><span>23</span> &nbsp; SQL Index</a></li>
+            <li><a href="experiment24.html" target="lab-viewport"><span>24</span> &nbsp; Drop View</a></li>
+            <li><a href="experiment25.html" target="lab-viewport"><span>25</span> &nbsp; Drop Table</a></li>
+        </ul>
+
+        <div style="font-size: 0.7rem; color: #475569; text-align: center; padding-top: 10px;">v2.5.0 Full Suite</div>
+        <div style="font-size: 0.7rem; color: #475569; text-align: center; padding-top: 10px;">Created by ~Shivam</div>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <div style="font-weight: 700; font-size: 1.2rem; color: white;">SQL <span style="color: var(--primary);">NEXUS</span></div>
+            <div id="clock" style="font-family: monospace; color: var(--primary); font-weight: bold;">00:00:00</div>
+        </header>
+
+        <div class="iframe-container">
+            <iframe name="lab-viewport" src="home.html"></iframe>
+        </div>
+    </main>
+
+    <script>
+        // Real-time Clock
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // SEARCH ENGINE LOGIC
+        const searchInput = document.getElementById('expSearch');
+        const listItems = document.querySelectorAll('#expList li');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            
+            listItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if(text.includes(term)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        });
+
+        const canvas = document.getElementById('sqlCanvas');
+const ctx = canvas.getContext('2d');
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+// SQL keywords and symbols for the animation
+const sqlWords = [
+    "SELECT", "INSERT", "UPDATE", "DELETE", "JOIN", "WHERE", 
+    "GROUP BY", "ORDER BY", "TABLE", "DATABASE", "PRIMARY KEY", 
+    "FOREIGN KEY", "ALTER", "DROP", "INDEX", "VIEW", "GRANT", 
+    "UNION", "NULL", "VARCHAR", "INT", "FROM", "INTO", "VALUES"
+];
+
+const fontSize = 14;
+const columns = canvas.width / fontSize; 
+const drops = [];
+
+// Initialize drops
+for (let x = 0; x < columns; x++) {
+    drops[x] = 1;
+}
+
+function draw() {
+    // Translucent black bg to create trailing effect
+    ctx.fillStyle = "rgba(15, 23, 42, 0.1)"; 
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00d2ff22"; // Cyan color with very low opacity for subtlety
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        // Pick a random SQL word
+        const text = sqlWords[Math.floor(Math.random() * sqlWords.length)];
+        
+        // Draw the text
+        ctx.fillText(text, i * fontSize * 5, drops[i] * fontSize);
+
+        // Reset drop to top randomly after it crosses screen
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+
+        // Increment Y coordinate
+        drops[i]++;
+    }
+}
+
+// Responsive resize
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+setInterval(draw, 50);
+    </script>
+</body>
+</html>

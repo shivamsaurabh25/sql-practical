@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 25 - DROP TABLE Command</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 25</span>
+            <h1>Irreversible Deletion: Dropping a TABLE</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To permanently remove the <strong>student</strong> table and all its associated data from the database using the SQL <code>DROP TABLE</code> command.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Master the final stage of the Database Object Lifecycle.</li>
+                <li>Understand the difference between clearing data (DELETE) and destroying structure (DROP).</li>
+                <li>Learn the impact of dropping tables on dependent objects like Indexes and Views.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>The <code>DROP TABLE</code> command is a Data Definition Language (DDL) operation that removes a table's definition, its data, indexes, triggers, and constraints permanently from the database. Unlike <code>DELETE</code> or <code>TRUNCATE</code>, this command leaves no trace of the table in the schema.</p>
+
+            
+
+            <div class="conclusion-box" style="border-left-color: #ff4757;">
+                <strong style="color: #ff4757;">🔴 Critical Warning:</strong> This operation is <strong>irreversible</strong>. Once executed, the metadata and all stored tuples are purged. Recovery is only possible through external database backups.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>DROP TABLE table_name;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>DROP TABLE student;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">⚖️</i> Structural vs. Data Deletion</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>DROP TABLE</th>
+                            <th>DELETE FROM</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Scope</strong></td>
+                            <td>Structure + Data</td>
+                            <td>Rows Only</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Command Type</strong></td>
+                            <td>DDL (Definition)</td>
+                            <td>DML (Manipulation)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rollback</strong></td>
+                            <td>Not possible</td>
+                            <td>Possible (within transaction)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dependencies</strong></td>
+                            <td>Removes Indexes/Constraints</td>
+                            <td>Keeps Indexes/Constraints</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔍</i> Post-Execution Verification</h2>
+            <p>Attempting to query the table after a successful DROP operation:</p>
+            <div class="code-container">
+                <pre><code>SELECT * FROM student;</code></pre>
+            </div>
+            
+            <div class="table-wrapper" style="margin-top: 15px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>System Response</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Table Lookup</td>
+                            <td><code>ERROR 1146 (42S02): Table 'db.student' doesn't exist</code></td>
+                            <td><span class="badge error">DELETED</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🛡️</i> Best Practices</h2>
+            <ul class="tip-list">
+                <li><strong>Verification:</strong> Double-check the table name to avoid accidental loss.</li>
+                <li><strong>Dependency Check:</strong> Ensure no active <strong>Views</strong> or <strong>Foreign Keys</strong> depend on this table.</li>
+                <li><strong>Backup:</strong> Export data to a <code>.sql</code> or <code>.csv</code> file if the data might be needed in the future.</li>
+            </ul>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The <code>student</code> table was successfully removed from the database. This experiment demonstrates the finality of the <code>DROP TABLE</code> command and its role in database cleanup and restructuring.</p>
+        </section>
+    </div>
+
+</body>
+</html>

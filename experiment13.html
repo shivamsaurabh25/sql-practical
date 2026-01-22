@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 13 - ALTER TABLE DROP</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 13</span>
+            <h1>Altering Table: Dropping Existing Columns</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To permanently remove the <code>address</code> column from the <strong>college</strong> table using the SQL <code>ALTER TABLE ... DROP</code> command.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the process of structural reduction in DDL.</li>
+                <li>Learn the syntax for the <code>DROP</code> clause.</li>
+                <li>Analyze the impact of column removal on database storage and performance.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>In database maintenance, columns that become redundant or irrelevant are removed to optimize the schema. Dropping a column simplifies the table structure and reduces the overhead for data entry and storage.</p>
+            
+            
+
+            <div class="conclusion-box" style="border-left-color: #e74c3c;">
+                <strong style="color: #c62828;">⚠️ Critical Warning:</strong> The <code>DROP</code> operation is destructive and permanent. Once a column is dropped, all data contained within that column is deleted and cannot be recovered using standard SQL commands.
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>ALTER TABLE table_name DROP COLUMN column_name;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>ALTER TABLE college DROP address;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔄</i> Schema Transformation (DESC Comparison)</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <span class="badge" style="background: #f1f1f1; color: #666; margin-bottom: 10px; display: inline-block;">Schema: BEFORE</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                            <tbody>
+                                <tr><td>code</td><td>char(4)</td></tr>
+                                <tr><td>name</td><td>varchar(30)</td></tr>
+                                <tr><td><del>address</del></td><td><del>varchar(30)</del></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <span class="badge success" style="margin-bottom: 10px; display: inline-block;">Schema: AFTER</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                            <tbody>
+                                <tr><td>code</td><td>char(4)</td></tr>
+                                <tr><td>name</td><td>varchar(30)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">📊</i> Effect on Existing Data</h2>
+            <p>While the <code>address</code> column is gone, the Primary Key and other attributes remain safe:</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>code</th>
+                            <th>name</th>
+                            <th style="color: #999; text-decoration: line-through;">address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>Patna College</td>
+                            <td >— Removed —</td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Takshila</td>
+                            <td>— Removed —</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The <code>address</code> column was successfully removed from the <strong>college</strong> table. This experiment demonstrates the use of the <code>ALTER TABLE DROP</code> command to streamline a database schema while highlighting the irreversible nature of such structural modifications.</p>
+        </section>
+    </div>
+
+</body>
+</html>

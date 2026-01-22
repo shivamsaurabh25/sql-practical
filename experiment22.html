@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 22 - SQL VIEW</title>
+    <link rel="stylesheet" href="experiment-style.css">
+</head>
+<body>
+
+    <div class="glass-card">
+        <header class="exp-header">
+            <span class="exp-number">Experiment 22</span>
+            <h1>Virtual Tables: Creating a VIEW</h1>
+        </header>
+
+        <section>
+            <h2><i class="icon">🎯</i> Aim</h2>
+            <p>To create a virtual table named <code>stud_view</code> from the <strong>student</strong> table using the SQL <code>CREATE VIEW</code> statement.</p>
+            
+            <h3>Objectives</h3>
+            <ul>
+                <li>Understand the difference between physical tables and virtual views.</li>
+                <li>Implement data abstraction to hide complex logic or sensitive columns.</li>
+                <li>Learn the syntax for creating and querying database views.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📘</i> Theory</h2>
+            <p>A <strong>VIEW</strong> is a stored result set of a query that looks and acts like a table but does not store data physically. It acts as a window into one or more base tables, providing a customized way to look at data.</p>
+            
+            
+
+            <h3>Key Benefits</h3>
+            <ul>
+                <li><strong>Security:</strong> Expose only necessary columns to specific users (e.g., hide salary but show name).</li>
+                <li><strong>Simplicity:</strong> Flatten complex joins into a single selectable object.</li>
+                <li><strong>Consistency:</strong> Provide a unified interface even if the underlying table schema changes.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="icon">📜</i> Syntax & Implementation</h2>
+            <div class="code-container">
+                <div class="code-header">General Syntax</div>
+                <pre><code>CREATE VIEW view_name AS
+SELECT column1, column2...
+FROM table_name;</code></pre>
+            </div>
+
+            <h3>SQL Command for this Experiment</h3>
+            <div class="code-container">
+                <div class="code-header">MySQL Terminal</div>
+                <pre><code>CREATE VIEW stud_view AS 
+SELECT roll FROM student;</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🛡️</i> Abstraction Layer Analysis</h2>
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <span class="badge" style="background: #f1f1f1; color: #666; margin-bottom: 10px; display: inline-block;">Physical Table (student)</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>roll</th><th>code</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td>101</td></tr>
+                                <tr><td>2</td><td>101</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <span class="badge success" style="margin-bottom: 10px; display: inline-block;">Virtual View (stud_view)</span>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>roll</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td></tr>
+                                <tr><td>2</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <p class="tip" style="margin-top:10px;">Notice that the <strong>code</strong> column is hidden in the view, providing an extra layer of data privacy.</p>
+        </section>
+
+        <section>
+            <h2><i class="icon">🔍</i> Accessing the View</h2>
+            <p>Once created, you can treat the view exactly like a normal table for reading operations:</p>
+            <div class="code-container">
+                <pre><code>SELECT * FROM stud_view;</code></pre>
+            </div>
+            <h3>Output Result</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>roll</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td></tr>
+                        <tr><td>2</td></tr>
+                        <tr><td>3</td></tr>
+                        <tr><td>4</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="icon">🗑️</i> Removing a View</h2>
+            <p>To remove the virtual table without affecting the actual data in the <code>student</code> table:</p>
+            <div class="code-container">
+                <pre><code>DROP VIEW stud_view;</code></pre>
+            </div>
+        </section>
+
+        <section class="conclusion-box">
+            <h2>Result & Conclusion</h2>
+            <p>The <code>stud_view</code> was successfully created and verified. This experiment confirms that views are a powerful tool for enhancing database security and simplifying the user experience by providing tailored "snapshots" of the underlying data.</p>
+        </section>
+    </div>
+
+</body>
+</html>
