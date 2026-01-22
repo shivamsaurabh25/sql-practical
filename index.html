@@ -7,11 +7,72 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Search Bar Styling */
-        .search-container {
-            margin-bottom: 20px;
-            flex-shrink: 0;
+        /* Responsive Overrides */
+        :root {
+            --sidebar-width: 320px;
         }
+
+        #sqlCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background-color: #0f172a;
+        }
+
+        /* Hamburger Menu Button (Hidden on Desktop) */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 2000;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+            font-weight: bold;
+        }
+
+        /* Sidebar Responsive Behavior */
+        @media (max-width: 992px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -100%; /* Hidden by default */
+                z-index: 1500;
+                transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                width: 280px;
+                background: rgba(15, 23, 42, 0.95); /* Darker for mobile overlay */
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .main-content {
+                width: 100% !important;
+                padding: 10px;
+            }
+
+            header {
+                padding: 1rem;
+                margin-top: 50px; /* Space for toggle button */
+            }
+
+            .iframe-container {
+                height: 70vh; /* Adjust height for mobile */
+            }
+        }
+
+        /* Search Bar Styling */
+        .search-container { margin-bottom: 20px; flex-shrink: 0; }
         #expSearch {
             width: 100%;
             padding: 12px 15px;
@@ -20,37 +81,41 @@
             background: rgba(255, 255, 255, 0.05);
             color: white;
             outline: none;
-            transition: 0.3s;
             box-sizing: border-box;
         }
-        #expSearch:focus {
-            border-color: var(--primary);
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+
+        .hidden { display: none !important; }
+
+        /* Overlay when sidebar is open on mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1400;
+            backdrop-filter: blur(4px);
         }
-        /* Fade animation for search results */
-        #expList li {
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-        .hidden {
-            display: none !important;
-        }
+        .sidebar-overlay.active { display: block; }
     </style>
 </head>
 <body>
     <canvas id="sqlCanvas"></canvas>
-    <nav class="sidebar">
+    <div class="sidebar-overlay" id="overlay"></div>
+
+    <button class="mobile-toggle" id="menuBtn">☰ MENU</button>
+
+    <nav class="sidebar" id="sidebar">
         <div style="flex-shrink: 0;">
-            <a href="home.html" target="lab-viewport" 
+            <a href="home.html" target="lab-viewport" id="dashBtn"
                style="display: block; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--primary); color: #fff; padding: 12px; border-radius: 12px; text-decoration: none; text-align: center; margin-bottom: 20px;">
                 🏠 &nbsp; Dashboard Overview
             </a>
         </div>
 
         <h2>System Protocol</h2>
-
         <div class="search-container">
-            <input type="text" id="expSearch" placeholder="🔍 Search commands (e.g. JOIN, UPDATE)...">
+            <input type="text" id="expSearch" placeholder="🔍 Search commands...">
         </div>
 
         <ul id="expList">
@@ -81,7 +146,6 @@
             <li><a href="experiment25.html" target="lab-viewport"><span>25</span> &nbsp; Drop Table</a></li>
         </ul>
 
-        <div style="font-size: 0.7rem; color: #475569; text-align: center; padding-top: 10px;">v2.5.0 Full Suite</div>
         <div style="font-size: 0.7rem; color: #475569; text-align: center; padding-top: 10px;">Created by ~Shivam</div>
     </nav>
 
@@ -97,86 +161,72 @@
     </main>
 
     <script>
-        // Real-time Clock
+        // SIDEBAR TOGGLE LOGIC
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const listLinks = document.querySelectorAll('#expList a, #dashBtn');
+
+        function toggleMenu() {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            menuBtn.innerText = sidebar.classList.contains('active') ? '✖ CLOSE' : '☰ MENU';
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        // Close sidebar when an experiment is clicked (Mobile only)
+        listLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 992) toggleMenu();
+            });
+        });
+
+        // Search Engine
+        const searchInput = document.getElementById('expSearch');
+        const listItems = document.querySelectorAll('#expList li');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            listItems.forEach(item => {
+                item.classList.toggle('hidden', !item.textContent.toLowerCase().includes(term));
+            });
+        });
+
+        // Clock
         function updateClock() {
-            const now = new Date();
-            document.getElementById('clock').innerText = now.toLocaleTimeString();
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString();
         }
         setInterval(updateClock, 1000);
         updateClock();
 
-        // SEARCH ENGINE LOGIC
-        const searchInput = document.getElementById('expSearch');
-        const listItems = document.querySelectorAll('#expList li');
-
-        searchInput.addEventListener('input', (e) => {
-            const term = e.target.value.toLowerCase();
-            
-            listItems.forEach(item => {
-                const text = item.textContent.toLowerCase();
-                if(text.includes(term)) {
-                    item.classList.remove('hidden');
-                } else {
-                    item.classList.add('hidden');
-                }
-            });
-        });
-
+        // SQL Animation
         const canvas = document.getElementById('sqlCanvas');
-const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d');
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+        const sqlWords = ["SELECT", "INSERT", "UPDATE", "DELETE", "JOIN", "WHERE", "TABLE", "PRIMARY KEY"];
+        const fontSize = 14;
+        const columns = canvas.width / fontSize; 
+        const drops = Array(Math.floor(columns)).fill(1);
 
-canvas.height = window.innerHeight;
-canvas.width = window.innerWidth;
-
-// SQL keywords and symbols for the animation
-const sqlWords = [
-    "SELECT", "INSERT", "UPDATE", "DELETE", "JOIN", "WHERE", 
-    "GROUP BY", "ORDER BY", "TABLE", "DATABASE", "PRIMARY KEY", 
-    "FOREIGN KEY", "ALTER", "DROP", "INDEX", "VIEW", "GRANT", 
-    "UNION", "NULL", "VARCHAR", "INT", "FROM", "INTO", "VALUES"
-];
-
-const fontSize = 14;
-const columns = canvas.width / fontSize; 
-const drops = [];
-
-// Initialize drops
-for (let x = 0; x < columns; x++) {
-    drops[x] = 1;
-}
-
-function draw() {
-    // Translucent black bg to create trailing effect
-    ctx.fillStyle = "rgba(15, 23, 42, 0.1)"; 
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = "#00d2ff22"; // Cyan color with very low opacity for subtlety
-    ctx.font = fontSize + "px monospace";
-
-    for (let i = 0; i < drops.length; i++) {
-        // Pick a random SQL word
-        const text = sqlWords[Math.floor(Math.random() * sqlWords.length)];
-        
-        // Draw the text
-        ctx.fillText(text, i * fontSize * 5, drops[i] * fontSize);
-
-        // Reset drop to top randomly after it crosses screen
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-            drops[i] = 0;
+        function draw() {
+            ctx.fillStyle = "rgba(15, 23, 42, 0.1)"; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00d2ff22";
+            ctx.font = fontSize + "px monospace";
+            drops.forEach((y, i) => {
+                const text = sqlWords[Math.floor(Math.random() * sqlWords.length)];
+                ctx.fillText(text, i * fontSize * 4, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
         }
-
-        // Increment Y coordinate
-        drops[i]++;
-    }
-}
-
-// Responsive resize
-window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-});
-
-setInterval(draw, 50);
+        setInterval(draw, 50);
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
     </script>
 </body>
 </html>
